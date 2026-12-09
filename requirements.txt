@@ -1,0 +1,8 @@
+# BaseEdit-Navigator — Streamlit Community Cloud requirements
+# Pinned to the exact versions this app was built and tested against,
+# so a surprise upstream release can't break the live demo.
+streamlit==1.68.0
+pandas==2.2.3
+plotly==5.24.1
+py3Dmol==2.4.2
+requests==2.32.3
