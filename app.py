@@ -2,7 +2,6 @@
 BaseEdit-Navigator: Programmable CRISPR Guide Designer
 ======================================================
 
-THESIS THIS APP DEMONSTRATES
 ----------------------------
 A gene-editing therapy has three parts: (1) the editor protein, (2) the delivery
 vehicle, (3) the guide RNA. In a bespoke, one-off therapy all three are rebuilt
@@ -13,7 +12,7 @@ and only part (3), a 20-nucleotide guide RNA, has to change per patient.
 Part (3) is just string processing over the patient's DNA. This app does that
 string processing in front of you, in under a second.
 
-HONESTY NOTE (read before demoing)
+Read before demoing
 ----------------------------------
 Everything labelled REAL DATA is fetched live or hardcoded verbatim from a
 public database (Ensembl, AlphaFold/UniProt) and was verified when this app was
@@ -49,7 +48,7 @@ st.set_page_config(
 CPS1_TRANSCRIPT = "ENST00000233072"
 CPS1_UNIPROT = "P31327"
 
-# Baby KJ Muldoon's variant, as described in the article:
+# Baby KJ Muldoon's variant:
 #   CPS1 c.1003C>T  ->  codon 335 CAG (Gln) becomes TAG (premature stop)  -> p.Q335X
 MUT_CDS_POS = 1003          # 1-based position in the CDS
 MUT_CODON = 335             # 1-based codon number
@@ -538,7 +537,7 @@ with tab1:
                     f"**No guide RNA exists.** There is no `{pam}` PAM positioned anywhere "
                     "that would put the target adenine into a protospacer. "
                     "With this enzyme, Baby KJ is untreatable.",
-                    icon="🚫",
+                    icon="",
                 )
                 continue
 
@@ -548,14 +547,14 @@ with tab1:
                     f"adenine at protospacer position **{guides[0]['position']}**, outside the "
                     f"{EDIT_WINDOW[0]}–{EDIT_WINDOW[1]} editing window where this editor is "
                     "actually active. Editing would be inefficient at best.",
-                    icon="⚠️",
+                    icon="",
                 )
             else:
                 st.success(
                     f"**Usable guide found.** The target adenine lands at protospacer "
                     f"position **{in_window[0]['position']}** — right inside the "
                     f"{EDIT_WINDOW[0]}–{EDIT_WINDOW[1]} window.",
-                    icon="✅",
+                    icon="",
                 )
 
             best = guides[0]
@@ -678,7 +677,7 @@ with tab2:
                 "(`GATAAAAG`), so any adenine base editor pointed at it carries a high "
                 "bystander risk. That is a real argument for why this locus is disrupted "
                 "with a cut rather than rewritten base by base.",
-                icon="⚠️",
+                icon="",
             )
     else:
         raw = st.text_input(
@@ -695,7 +694,7 @@ with tab2:
             st.warning(
                 "Paste at least 23 bases — a guide needs a 20-nt spacer plus a 3-nt PAM. "
                 f"Currently {len(seq_in)} valid base(s).",
-                icon="✏️",
+                icon="",
             )
             seq_in = ""
         else:
@@ -727,7 +726,7 @@ with tab2:
             f"Position {pos_in} is a **{base_at}**. An adenine base editor writes A→G only, "
             "so it cannot repair a G or a C at this position. Pick an A or a T — that is a "
             "real limitation of base editing, not a bug in this app.",
-            icon="🚫",
+            icon="",
         )
     else:
         guides, strand, strand_seq, _ = design_guides(seq_in, pos_in, pam)
@@ -741,7 +740,7 @@ with tab2:
             st.error(
                 f"No `{pam}` PAM is positioned to put that base in a protospacer. Try the "
                 "relaxed-PAM editor, or a longer sequence context.",
-                icon="🚫",
+                icon="",
             )
         else:
             best = guides[0]
@@ -950,7 +949,7 @@ with tab3:
                 "The structure is being downloaded directly by your browser because the "
                 "AlphaFold API did not respond server-side. If the viewer stays blank, "
                 "reload the page.",
-                icon="ℹ️",
+                icon="",
             )
     except Exception as exc:  # never let the 3D tab take the whole app down
         st.error(f"The 3D viewer could not be initialised: `{exc}`", icon="⚠️")
